@@ -1,0 +1,107 @@
+==========================================================================
+Task 7  - Students in Computer Science (ID, Name)
+SQL: SELECT ID, Name FROM Student WHERE Department='Computer Science'
+--------------------------------------------------------------------------
++-------+----------+
+| ID    | Name     |
++-------+----------+
+| 00001 | ZhangSan |
+| 00002 | LiSi     |
+| 00003 | WangWu   |
++-------+----------+
+
+==========================================================================
+Task 8  - ID, Name, CourseName, Score
+SQL: SELECT s.ID, s.Name, c.CourseName, ch.Score FROM Student s JOIN Choose ch ON s.ID=ch.ID JOIN Course c ON ch.CourseID=c.CourseID
+--------------------------------------------------------------------------
++-------+----------+-----------------------------+-------+
+| ID    | Name     | CourseName                  | Score |
++-------+----------+-----------------------------+-------+
+| 00001 | ZhangSan | Introduction to Computer    | 95    |
+| 00001 | ZhangSan | PASCAL Programming Language | 80    |
+| 00001 | ZhangSan | Data Structure              | 84    |
+| 00002 | LiSi     | Introduction to Computer    | 80    |
+| 00002 | LiSi     | PASCAL Programming Language | 85    |
+| 00003 | WangWu   | Introduction to Computer    | 78    |
+| 00003 | WangWu   | Data Structure              | 70    |
++-------+----------+-----------------------------+-------+
+
+==========================================================================
+Task 9  - All students ordered by ID DESC
+SQL: SELECT * FROM Student ORDER BY ID DESC
+--------------------------------------------------------------------------
++-------+----------+-----+------------------+
+| ID    | Name     | Age | Department       |
++-------+----------+-----+------------------+
+| 00003 | WangWu   | 21  | Computer Science |
+| 00002 | LiSi     | 19  | Computer Science |
+| 00001 | ZhangSan | 20  | Computer Science |
++-------+----------+-----+------------------+
+
+==========================================================================
+Task 10 - Each student's average score
+SQL: SELECT ID AS StudentID, AVG(Score) AS AverageScore FROM Choose GROUP BY ID
+--------------------------------------------------------------------------
++-----------+-------------------+
+| StudentID | AverageScore      |
++-----------+-------------------+
+| 00001     | 86.33333333333333 |
+| 00002     | 82.5              |
+| 00003     | 74.0              |
++-----------+-------------------+
+
+==========================================================================
+Task 11 - Number of courses per student
+SQL: SELECT ID AS StudentID, COUNT(CourseID) AS NumberOfCourses FROM Choose GROUP BY ID
+--------------------------------------------------------------------------
++-----------+-----------------+
+| StudentID | NumberOfCourses |
++-----------+-----------------+
+| 00001     | 3               |
+| 00002     | 2               |
+| 00003     | 2               |
++-----------+-----------------+
+
+==========================================================================
+Task 12 - Number of students per course
+SQL: SELECT CourseID, COUNT(ID) AS NumberOfStudents FROM Choose GROUP BY CourseID
+--------------------------------------------------------------------------
++----------+------------------+
+| CourseID | NumberOfStudents |
++----------+------------------+
+| C1       | 3                |
+| C2       | 2                |
+| C3       | 2                |
++----------+------------------+
+
+==========================================================================
+Task 13 - Students who took C1 with score > 80
+SQL: SELECT ID FROM Choose WHERE CourseID='C1' AND Score > 80
+--------------------------------------------------------------------------
++-------+
+| ID    |
++-------+
+| 00001 |
++-------+
+
+==========================================================================
+Task 14 - Students who took C2
+SQL: SELECT ID FROM Choose WHERE CourseID='C2'
+--------------------------------------------------------------------------
++-------+
+| ID    |
++-------+
+| 00001 |
+| 00002 |
++-------+
+
+==========================================================================
+Task 15 - Average age per department
+SQL: SELECT Department, AVG(Age*1.0) AS AverageAge FROM Student GROUP BY Department
+--------------------------------------------------------------------------
++------------------+------------+
+| Department       | AverageAge |
++------------------+------------+
+| Computer Science | 20.0       |
++------------------+------------+
+
